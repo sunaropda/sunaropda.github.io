@@ -14,7 +14,7 @@
     "lint:eslint": "eslint . --fix --cache",
     "format": "prettier --write --experimental-cli src/",
     "docs:dev": "vitepress dev docs --port 5174 --strictPort",
-    "dev:all": "run-p dev docs:dev",
+    "dev:all": "run-p --print-label dev docs:dev",
     "docs:build": "vitepress build docs",
     "docs:preview": "vitepress preview docs",
     "build:site": "pnpm build && pnpm docs:build",
