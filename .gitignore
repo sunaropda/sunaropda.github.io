@@ -155,3 +155,27 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# ----- Vue 프로젝트 추가 항목 -----
+pnpm-debug.log*
+.DS_Store
+dist-ssr
+*.local
+.history
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Vitest
+__screenshots__/
+
+# Vite
+*.timestamp-*-*.mjs
