@@ -1,0 +1,117 @@
+// 원시 토큰(primitive token): 색상값 자체. 컴포넌트에서 직접 쓰지 않고 아래 의미 토큰을 사용
+@use '../00_abstracts/variables' as *;
+
+:root {
+  --ui-white: $white;
+  --ui-black: $black;
+
+  --ui-gray-010: $gray-010;
+  --ui-gray-050: $gray-050;
+  --ui-gray-100: $gray-100;
+  --ui-gray-200: $gray-200;
+  --ui-gray-300: $gray-300;
+  --ui-gray-400: $gray-400;
+  --ui-gray-500: $gray-500;
+  --ui-gray-600: $gray-600;
+  --ui-gray-700: $gray-700;
+  --ui-gray-800: $gray-800;
+  --ui-gray-900: $gray-900;
+
+  --ui-blue-200: $blue-200;
+  --ui-blue-400: $blue-400;
+  --ui-blue-500: $blue-500;
+  --ui-blue-600: $blue-600;
+
+  --ui-green-050: $green-050;
+  --ui-green-500: $green-500;
+
+  --ui-red-050: $red-050;
+  --ui-red-450: $red-450;
+  --ui-red-500: $red-500;
+
+  --ui-yellow-450: $yellow-450;
+  --ui-yellow-500: $yellow-500;
+}
+
+// 의미 토큰(semantic token): 쓰임새 이름. 컴포넌트에서는 이 토큰을 사용
+:root {
+  /* 주요 색 */
+  --ui-color-primary: var(--ui-blue-400);
+  --ui-color-primary-hover: var(--ui-blue-600);
+  --ui-color-secondary: var(--ui-gray-500);
+  --ui-color-secondary-hover: var(--ui-gray-700);
+
+  /* 배경, 테두리 */
+  --ui-color-bg: var(--ui-gray-50);
+  --ui-color-surface: var(--ui-white); // 카드, 모달, 패널
+  --ui-color-border: var(--ui-gray-300);
+
+  /* 글자색 */
+  --ui-color-text: var(--ui-gray-800);
+  --ui-color-text-secondary: var(--ui-gray-700); // 설명, 시간
+  --ui-color-text-tertiary: var(--ui-gray-500); // 아이콘, 비활성
+  --ui-color-text-inverse: var(--ui-white); // 진한 배경 위 글자
+  --ui-color-text-disabled: var(--ui-gray-400);
+
+  /* 상태색 (soft: 연한 배경용) */
+  --ui-color-success: var(--ui-green-500);
+  --ui-color-success-soft: var(--ui-green-050);
+  --ui-color-blue: var(--ui-blue-500);
+  --ui-color-blue-soft: var(--ui-blue-200);
+  --ui-color-warning: var(--ui-yellow-500);
+  --ui-color-danger: var(--ui-red-500);
+  --ui-color-danger-soft: var(--ui-red-050);
+  --ui-color-neutral-soft: var(--ui-gray-100);
+
+  /* 글꼴 */
+  --ui-font-family-base: $font-family-base;
+  --ui-font-family-gothic: $font-family-gothic;
+
+  /* 글자 크기 */
+  --ui-font-size-xs: $font-size-xs; // 캡션
+  --ui-font-size-13: $font-size-13; // 보조: 칩, 툴팁, 작은 수치
+  --ui-font-size-sm: $font-size-sm; // 작은 본문
+  --ui-font-size-15: $font-size-15; // 보조: 버튼, 내비게이션
+  --ui-font-size-md: $font-size-md; // 본문
+  --ui-font-size-lg: $font-size-lg; // H3
+  --ui-font-size-xl: $font-size-xl; // H2
+  --ui-font-size-2xl: $font-size-2xl; // H1
+  --ui-font-size-3xl: $font-size-3xl; // 디스플레이(가장 큰 제목)
+
+  /* 글자 굵기 */
+  --ui-font-weight-regular: $font-weight-regular;
+  --ui-font-weight-medium: $font-weight-medium;
+  --ui-font-weight-bold: $font-weight-bold;
+
+  /* 행간 */
+  --ui-line-height-heading: $line-height-heading;
+  --ui-line-height-body: $line-height-body;
+
+  /* 간격 (숫자 × 4px) */
+  --ui-space-1: $space-1;
+  --ui-space-2: $space-2;
+  --ui-space-3: $space-3;
+  --ui-space-4: $space-4;
+  --ui-space-5: $space-5;
+  --ui-space-6: $space-6;
+  --ui-space-8: $space-8;
+  --ui-space-10: $space-10;
+  --ui-space-12: $space-12;
+  --ui-space-16: $space-16;
+  --ui-space-20: $space-20;
+
+  /* 모서리 둥글기 */
+  --ui-radius-sm: $radius-sm; // 체크박스, 인라인 요소
+  --ui-radius-md: $radius-md; // 버튼, 입력창
+  --ui-radius-lg: $radius-lg; // 카드, 패널, 드롭다운
+  --ui-radius-xl: $radius-xl; // 모달
+  --ui-radius-full: $radius-full; // 아바타, 상태 점
+
+  /* 그림자 */
+  --ui-shadow-1: $shadow-1; // 카드
+  --ui-shadow-2: $shadow-2; // 드롭다운, 팝오버
+  --ui-shadow-3: $shadow-3; // 모달
+
+  /* 공통 크기 */
+  --ui-control-height: $control-height; // 버튼, 입력창, 검색창
+}
