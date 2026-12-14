@@ -58,5 +58,5 @@
 </template>
 
 <style lang="scss" scoped>
-  @use '@/styles/02_components/_button.scss';
+  @use '@/styles/02_components/button';
 </style>

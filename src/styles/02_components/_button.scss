@@ -1,10 +1,11 @@
 @use '../00_abstracts/' as *;
 
 @mixin btn-disabled {
-  pointer-events: none;
   --btn-color-text: #{$color-text-disabled};
   --btn-color-border: #{$gray-300};
   --btn-color-bg: #{$gray-010};
+
+  pointer-events: none;
 }
 
 .ui-button {
@@ -35,77 +36,97 @@
     --btn-font-size: #{$font-size-xs};
     --btn-height: #{$button-height-xs};
   }
+
   &.sm {
     --btn-font-size: #{$font-size-sm};
     --btn-height: #{$button-height-sm};
   }
+
   &.md {
     --btn-font-size: #{$font-size-md};
     --btn-height: #{$button-height-md};
   }
+
   &.lg {
     --btn-font-size: #{$font-size-lg};
     --btn-height: #{$button-height-lg};
   }
+
   &.xl {
     --btn-font-size: #{$font-size-xl};
     --btn-height: #{$button-height-xl};
   }
+
   &.icon-only {
+    padding: 0;
   }
+
   &.outlined {
     &.primary {
       --btn-color-border: #{$color-primary};
       --btn-color-text: #{$color-primary};
     }
+
     &.secondary {
       --btn-color-border: #{$color-secondary};
       --btn-color-text: #{$color-secondary};
     }
+
     &.success {
       --btn-color-border: #{$color-success};
       --btn-color-text: #{$color-success};
     }
+
     &.warning {
       --btn-color-border: #{$color-warning};
       --btn-color-text: #{$color-warning};
     }
+
     &.danger {
       --btn-color-border: #{$color-danger};
       --btn-color-text: #{$color-danger};
     }
+
     &[aria-disabled='true'] {
       @include btn-disabled;
     }
   }
+
   &.filled {
     --btn-color-text: #{$white};
+
     background-color: var(--btn-color-bg);
 
     &.primary {
       --btn-color-border: #{$color-primary};
       --btn-color-bg: #{$color-primary};
     }
+
     &.secondary {
       --btn-color-border: #{$color-secondary};
       --btn-color-bg: #{$color-secondary};
     }
+
     &.success {
       --btn-color-border: #{$color-success};
       --btn-color-bg: #{$color-success};
     }
+
     &.warning {
       --btn-color-border: #{$color-warning};
       --btn-color-bg: #{$color-warning};
     }
+
     &.danger {
       --btn-color-border: #{$color-danger};
       --btn-color-bg: #{$color-danger};
     }
+
     &[aria-disabled='true'] {
       @include btn-disabled;
     }
   }
+
   &.ghost {
     background-color: transparent;
     border: 0;
