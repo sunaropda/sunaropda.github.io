@@ -1,0 +1,43 @@
+// ============================================================
+// SVG data URI 아이콘 색상 변경 유틸
+// - SVG의 fill / stroke 값을 currentColor로 넣어 두면
+//   svg-url(), svg-bg()에서 원하는 색으로 교체됩니다.
+// - 색상: #3b6cff 같은 직접 값, SCSS 변수, 색상 이름, rgb()/rgba() 사용 가능
+// - CSS 변수(var(--color))는 사용할 수 없습니다. (컴파일 시점에 색이 고정됨)
+// ============================================================
+
+@use 'sass:string';
+
+// 문자열 치환(replace): $string 안의 $search를 모두 $replace로 바꿈
+@function str-replace($string, $search, $replace: '') {
+  $index: string.index($string, $search);
+
+  @if $index {
+    @return string.slice($string, 1, $index - 1) + $replace +
+      str-replace(string.slice($string, $index + string.length($search)), $search, $replace);
+  }
+
+  @return $string;
+}
+
+// currentColor를 $color로 바꾸고, URL에서 문제가 되는 문자를 인코딩(encoding)
+@function svg-url($svg, $color: null) {
+  @if $color {
+    $svg: str-replace($svg, 'currentColor', '#{$color}');
+  }
+
+  $svg: str-replace($svg, '"', "'"); // 큰따옴표 → 작은따옴표
+  $svg: str-replace($svg, '<', '%3C');
+  $svg: str-replace($svg, '>', '%3E');
+  $svg: str-replace($svg, '#', '%23'); // #fff → %23fff
+
+  @return url('#{$svg}');
+}
+
+// 배경 이미지로 SVG 아이콘 넣기
+@mixin svg-bg($svg, $color: null, $size: 100%, $position: center) {
+  background-image: svg-url($svg, $color);
+  background-repeat: no-repeat;
+  background-position: $position;
+  background-size: $size;
+}

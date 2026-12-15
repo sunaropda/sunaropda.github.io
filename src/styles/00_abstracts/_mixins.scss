@@ -94,3 +94,18 @@
     cursor: default;
   }
 }
+
+// ------------------------------
+// form
+// ------------------------------
+@mixin input-checkbox-size($size) {
+  width: $size;
+  height: $size;
+  border-radius: $radius-sm;
+}
+
+@mixin input-radio-size($size) {
+  width: $size;
+  height: $size;
+  border-radius: $radius-full;
+}

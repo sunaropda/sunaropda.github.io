@@ -33,7 +33,11 @@ export default defineConfig({
     sidebar: [
       {
         text: 'Components',
-        items: [{ text: 'UIButton', link: '/components/button' }],
+        items: [
+          { text: 'UiButton', link: '/components/button' },
+          { text: 'UiCheckbox', link: '/components/checkbox' },
+          { text: 'UiRadio', link: '/components/radio' },
+        ],
       },
     ],
 

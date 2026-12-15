@@ -1,0 +1,59 @@
+@use 'sass:map';
+@use 'sass:math';
+@use 'sass:meta';
+
+
+/*
+종류	설명	주요 사용 사례
+모달 / 다이얼로그 (Modal / Dialog)	화면 중앙에 나타나며, 배경을 어둡게(Dimmed) 처리해 사용자의 즉각적인 응답을 요구합니다.	삭제 확인, 로그인 창, 필수 안내
+바텀 시트 (Bottom Sheet)	모바일 화면 하단에서 위로 올라오는 패널로, 한 손 조작이 편리합니다.	공유하기, 필터 선택, 지도 상세 정보
+팝오버 (Popover)	특정 버튼이나 텍스트를 클릭했을 때 그 주변에 말풍선처럼 뜨는 작은 창입니다.	추가 메뉴, 프로필 요약, 상세 옵션
+툴팁 (Tooltip)	요소에 마우스를 올리거나(Hover) 길게 눌렀을 때 나타나는 짧은 설명 텍스트입니다.	아이콘 기능 설명, 단축키 안내
+토스트 / 스낵바 (Toast / Snackbar)	화면 상단이나 하단에 잠시 나타났다가 자동으로 사라지는 가벼운 알림입니다.	"저장되었습니다", "실행 취소" 버튼
+드로어 / 사이드바 (Drawer / Sidebar)	화면의 왼쪽이나 오른쪽 끝에서 슬라이드되며 나타나는 메뉴 패널입니다.	내비게이션 메뉴, 장바구니 목록
+라이트박스 (Lightbox)	이미지나 동영상을 확대해서 보여주기 위해 배경을 어둡게 만드는 뷰어 형태입니다.	사진 갤러리 확대, 상품 상세 이미지
+ */
+
+// 구분별 기준값. 구분마다 100칸(00~99)씩 사용
+// dropdown: 본문 위의 dropdown, select option
+// sticky : 고정 헤더,푸터 등
+// modal : dialog, drawer, bottom sheet
+// popover: popover, tooltip, 특정 버튼이나 요소 주변에 짧은 설명이나 미니 액션
+// alert:  toast, snackbar , feedback notification
+
+$z-index: (
+  base: 0,
+  dropdown: 100,
+  sticky: 200,
+  modal: 300,
+  popover: 400,
+  toast: 500,
+);
+
+// 0~9 사이 정수인지 검사
+@function _zidx-check-digit($value, $name) {
+  @if meta.type-of($value) != 'number' or not math.is-unitless($value) or math.round($value) != $value or $value < 0 or $value > 9 {
+    @error 'zidx: #{$name}는 0~9 사이 정수여야 합니다. (받은 값: #{$value})';
+  }
+  @return $value;
+}
+
+// 값만 돌려주는 함수: calc(), CSS 변수 등에 사용
+// 예) --z: #{zidx-value(modal, 1)};  → 310
+@function zidx-value($layer, $tens: 0, $ones: 0) {
+  @if not map.has-key($z-index, $layer) {
+    @error 'zidx: 없는 구분 "#{$layer}". 사용 가능한 이름: #{map.keys($z-index)}';
+  }
+
+  $tens: _zidx-check-digit($tens, '10의 자리');
+  $ones: _zidx-check-digit($ones, '1의 자리');
+
+  @return map.get($z-index, $layer) + $tens * 10 + $ones;
+}
+
+// z-index 출력 믹스인
+// 예) @include zidx(sticky, 0, 1);  → z-index: 101;
+//     @include zidx(modal);         → z-index: 300;
+@mixin zidx($layer, $tens: 0, $ones: 0) {
+  z-index: zidx-value($layer, $tens, $ones);
+}
