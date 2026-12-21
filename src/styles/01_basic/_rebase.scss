@@ -3,20 +3,3 @@
 body {
   font-family: $font-family-base;
 }
-
-/* Chrome, Safari, Edge 등 WebKit/Blink 기반 브라우저 */
-input[type='search']::-webkit-search-cancel-button,
-input[type='search']::-webkit-search-decoration,
-input[type='search']::-webkit-search-results-button,
-input[type='search']::-webkit-search-results-decoration {
-  display: none;
-  -webkit-appearance: none;
-}
-
-/* 구형 IE/Edge 계열 */
-input[type='search']::-ms-clear,
-input[type='search']::-ms-reveal {
-  display: none;
-  width: 0;
-  height: 0;
-}
