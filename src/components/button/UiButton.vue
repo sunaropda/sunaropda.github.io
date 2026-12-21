@@ -28,9 +28,7 @@
     size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'
   }
 
-  type ButtonProps = ButtonCommonProps &
-    (AnchorTagProps | ButtonTagProps) &
-    (IconButtonProps | TextButtonProps)
+  type ButtonProps = ButtonCommonProps & (AnchorTagProps | ButtonTagProps) & (IconButtonProps | TextButtonProps)
 
   const props = withDefaults(defineProps<ButtonProps>(), {
     appearance: 'outlined',

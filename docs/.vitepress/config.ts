@@ -1,5 +1,5 @@
 import { fileURLToPath, URL } from 'node:url'
-import { defineConfig } from 'vitepress'
+import { defineConfig, postcssIsolateStyles } from 'vitepress'
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
@@ -11,6 +11,12 @@ export default defineConfig({
   // 주의: Vite 빌드가 dist를 비우므로 반드시 pnpm build 다음에 실행 (pnpm build:site)
   outDir: '../dist/docs',
   vite: {
+    css: {
+      postcss: {
+        // .vp-raw 안쪽에는 VitePress 본문 스타일을 적용하지 않음
+        plugins: [postcssIsolateStyles({ includeFiles: [/vp-doc\.css/] })],
+      },
+    },
     server: {
       host: '127.0.0.1', // IP 고정 (Vite 데모 서버의 프록시 대상과 맞춤)
       // 문서 서버는 8101에서 실행되지만 브라우저는 8100(Vite 프록시)으로 접속
@@ -37,6 +43,7 @@ export default defineConfig({
           { text: 'UiButton', link: '/components/button' },
           { text: 'UiCheckbox', link: '/components/checkbox' },
           { text: 'UiRadio', link: '/components/radio' },
+          { text: 'UiTextfield', link: '/components/textfield' },
         ],
       },
     ],

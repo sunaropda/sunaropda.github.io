@@ -11,18 +11,22 @@ import UiButton from '@/components/button/UiButton.vue'
 ## Examples
 
 ### tag
-<UiButton tag="a" href="#none">tag: a</UiButton>
-<UiButton>tag: button</UiButton>
+<div class="preview-btns">
+  <UiButton tag="a" href="#none">tag: a</UiButton>
+  <UiButton>tag: button</UiButton>
+</div>
 
 ### size
-<UiButton size="xs">size: xs</UiButton>
-<UiButton size="sm">size: sm</UiButton>
-<UiButton size="md">size: md</UiButton>
-<UiButton size="lg">size: lg</UiButton>
-<UiButton size="xl">size: xl</UiButton>
+<div class="preview-btns">
+  <UiButton size="xs">size: xs</UiButton>
+  <UiButton size="sm">size: sm</UiButton>
+  <UiButton size="md">size: md</UiButton>
+  <UiButton size="lg">size: lg</UiButton>
+  <UiButton size="xl">size: xl</UiButton>
+</div>
 
 ### color
-<div>
+<div class="preview-btns">
   <UiButton color="primary">primary</UiButton>
   <UiButton color="secondary">secondary</UiButton>
   <UiButton color="success">success</UiButton>
@@ -31,7 +35,7 @@ import UiButton from '@/components/button/UiButton.vue'
   <UiButton color="danger" disabled>outlined :disabled</UiButton>
 </div>
 
-<div>
+<div class="preview-btns">
   <UiButton appearance="filled" color="primary">primary</UiButton>
   <UiButton appearance="filled" color="secondary">secondary</UiButton>
   <UiButton appearance="filled" color="success">success</UiButton>

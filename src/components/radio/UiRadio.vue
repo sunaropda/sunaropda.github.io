@@ -28,13 +28,7 @@
 
 <template>
   <div :class="['ui-radio', size, attrs.class]" :style="attrs.style">
-    <input
-      v-bind="radioAttrs"
-      v-model="model"
-      type="radio"
-      :disabled="disabled"
-      :id="inputId"
-      :value="value" />
+    <input v-bind="radioAttrs" v-model="model" type="radio" :disabled="disabled" :id="inputId" :value="value" />
     <label v-if="$slots.default || label" :for="inputId">
       <slot>{{ label }}</slot>
     </label>
