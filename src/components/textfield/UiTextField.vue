@@ -70,7 +70,7 @@
 <template>
   <div class="ui-text-field">
     <div class="divider">
-      <label v-if="label" :for="inputId" class="label-text">
+      <label v-if="label || $slots.label" :for="inputId" class="label-text">
         <slot name="label">{{ label }}</slot>
         <span v-if="required" class="required-icon" aria-hidden="true">*</span>
       </label>

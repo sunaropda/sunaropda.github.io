@@ -6,7 +6,7 @@ const model = ref<string>('')
 const disabledModel = ref<string>('비활성 상태 값')
 const readonlyModel = ref<string>('읽기 전용 값')
 const searchModel = ref<string>('')
-const passwordhModel = ref<string>('')
+const passwordModel = ref<string>('')
 
 const modelInputValidation = ref<string>('')
 const isTouched = ref<boolean>(false)
@@ -36,7 +36,7 @@ const inputValidation = computed(() => isTouched.value && modelInputValidation.v
   <UiTextfield v-model="disabledModel" disabled />
   <UiTextfield v-model="readonlyModel" readonly />
   <UiTextfield v-model="searchModel" type="search" placeholder="검색어를 입력하세요" />
-  <UiTextfield v-model="passwordhModel" type="password" placeholder="비밀번호" />
+  <UiTextfield v-model="passwordModel" type="password" placeholder="비밀번호" />
   <UiTextfield label="이름"
     v-model="modelInputValidation"
     :invalid="inputValidation"
