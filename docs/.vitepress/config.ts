@@ -13,9 +13,9 @@ export default defineConfig({
   vite: {
     server: {
       host: '127.0.0.1', // IP 고정 (Vite 데모 서버의 프록시 대상과 맞춤)
-      // 문서 서버는 5174에서 실행되지만 브라우저는 5173(Vite 프록시)으로 접속
-      // → 자동 새로고침(HMR) 연결도 5173을 거치도록 지정
-      hmr: { clientPort: 5173 },
+      // 문서 서버는 8101에서 실행되지만 브라우저는 8100(Vite 프록시)으로 접속
+      // → 자동 새로고침(HMR) 연결도 8100을 거치도록 지정
+      hmr: { clientPort: 8100 },
     },
     resolve: {
       alias: {

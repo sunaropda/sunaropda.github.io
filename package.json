@@ -13,7 +13,7 @@
     "lint:oxlint": "oxlint . --fix",
     "lint:eslint": "eslint . --fix --cache",
     "format": "prettier --write --experimental-cli src/",
-    "docs:dev": "vitepress dev docs --port 5174 --strictPort",
+    "docs:dev": "vitepress dev docs --port 8101 --strictPort",
     "dev:all": "run-p --print-label dev docs:dev",
     "docs:build": "vitepress build docs",
     "docs:preview": "vitepress preview docs",
