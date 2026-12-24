@@ -68,8 +68,10 @@ input[type='search']::-ms-reveal {
 
 .ui-text-field {
   .label-text {
+    display: inline-flex;
+    align-items: center;
     font-weight: 700;
-    line-height: var(--form-height);
+    min-height: var(--form-height); // 레이블이 2줄이 되면 늘어남
 
     & + .ui-input {
       margin-top: 12px;
@@ -97,6 +99,11 @@ input[type='search']::-ms-reveal {
     display: flex;
     flex-direction: row;
     column-gap: 24px;
+
+    .label-text {
+      flex: 0 0 var(--label-width);
+      align-self: flex-start; // 도움말이 있어도 입력창 높이에 맞춰 정렬
+    }
 
     .ui-input-wrap {
       flex: 1;

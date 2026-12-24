@@ -99,6 +99,7 @@ const inputValidation = computed(() => isTouched.value && modelInputValidation.v
 | `type` | `'text' \| 'password' \| 'email' \| 'search' \| 'tel' \| 'url'` | - | `input`의 `type`. 입력하지 않으면 브라우저 기본값인 `text`로 동작 |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 입력창 높이 |
 | `horizontalLabel` | `boolean` | `false` | 레이블과 입력창을 가로로 배치 |
+| `horizontalLabelWidth` | `number` | `80` | 가로 배치일 때 레이블 너비 (px). 레이블이 더 길면 줄바꿈 |
 | `disabled` | `boolean` | `false` | 비활성화 |
 | `readonly` | `boolean` | `false` | 읽기 전용 |
 | `required` | `boolean` | `false` | 레이블 옆에 `*`를 표시하고 `aria-required` 적용. 브라우저 기본 필수 입력 검사는 하지 않음 |

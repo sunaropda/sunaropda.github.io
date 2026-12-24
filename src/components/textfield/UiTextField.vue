@@ -13,6 +13,7 @@
     helperMessage?: string
     invalidMessage?: string
     horizontalLabel?: boolean
+    horizontalLabelWidth?: number
     size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'
   }
 
@@ -23,6 +24,7 @@
 
   const props = withDefaults(defineProps<TextFieldProps>(), {
     size: 'md',
+    horizontalLabelWidth: 80,
   })
   const model = defineModel<string>()
 
@@ -73,7 +75,11 @@
 
 <template>
   <div :class="['ui-text-field', `height-${size}`, { horizontal: horizontalLabel }]" :style="attrs.style">
-    <label v-if="label || $slots.label" :for="inputId" class="label-text">
+    <label
+      v-if="label || $slots.label"
+      :for="inputId"
+      class="label-text"
+      :style="{ '--label-width': `${horizontalLabelWidth}px` }">
       <slot name="label">{{ label }}</slot>
       <span v-if="required" class="required-icon" aria-hidden="true">*</span>
     </label>
