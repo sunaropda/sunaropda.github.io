@@ -22,6 +22,14 @@ input[type='search']::-ms-reveal {
   display: flex;
   align-items: center;
   border: 1px solid $gray-200;
+  box-sizing: border-box;
+
+  input {
+    width: 100%;
+    padding: 8px (8px * 2 + 22px) 8px 12px;
+    height: var(--form-height, #{$form-height-xs});
+    box-sizing: border-box;
+  }
 
   .clear-button {
     position: absolute;
@@ -46,19 +54,10 @@ input[type='search']::-ms-reveal {
     }
   }
 
-  input {
-    width: 100%;
-    padding: 8px (8px * 2 + 22px) 8px 12px;
-  }
-
   &:not(:focus-within),
   &:has(input:disabled, input:read-only) {
     .clear-button {
       display: none;
-    }
-
-    input {
-      padding-right: 8px;
     }
   }
 
@@ -70,6 +69,7 @@ input[type='search']::-ms-reveal {
 .ui-text-field {
   .label-text {
     font-weight: 700;
+    line-height: var(--form-height);
 
     & + .ui-input {
       margin-top: 12px;
@@ -90,6 +90,34 @@ input[type='search']::-ms-reveal {
 
     .invalid-message {
       color: $red-450;
+    }
+  }
+
+  &.horizontal {
+    display: flex;
+    flex-direction: row;
+    column-gap: 24px;
+
+    .ui-input-wrap {
+      flex: 1;
+    }
+  }
+
+  &.height {
+    &-xs {
+      --form-height: #{$form-height-xs};
+    }
+    &-sm {
+      --form-height: #{$form-height-sm};
+    }
+    &-md {
+      --form-height: #{$form-height-md};
+    }
+    &-lg {
+      --form-height: #{$form-height-lg};
+    }
+    &-xl {
+      --form-height: #{$form-height-xl};
     }
   }
 }

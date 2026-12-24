@@ -136,3 +136,8 @@
 .preview-btns + .preview-btns {
   margin-top: 10px;
 }
+
+.textfield-box {
+  display: flex;
+  gap: 8px;
+}

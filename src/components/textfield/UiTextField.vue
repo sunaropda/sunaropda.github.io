@@ -12,6 +12,8 @@
     required?: boolean
     helperMessage?: string
     invalidMessage?: string
+    horizontalLabel?: boolean
+    size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'
   }
 
   defineSlots<{
@@ -19,7 +21,9 @@
     helperSlot?: () => unknown
   }>()
 
-  const props = defineProps<TextFieldProps>()
+  const props = withDefaults(defineProps<TextFieldProps>(), {
+    size: 'md',
+  })
   const model = defineModel<string>()
 
   /* --- inheritAttrs --- */
@@ -68,18 +72,19 @@
 </script>
 
 <template>
-  <div class="ui-text-field">
-    <div class="divider">
-      <label v-if="label || $slots.label" :for="inputId" class="label-text">
-        <slot name="label">{{ label }}</slot>
-        <span v-if="required" class="required-icon" aria-hidden="true">*</span>
-      </label>
-      <div :class="['ui-input', { invalid }, attrs.class]" :style="attrs.style">
+  <div :class="['ui-text-field', `height-${size}`, { horizontal: horizontalLabel }]" :style="attrs.style">
+    <label v-if="label || $slots.label" :for="inputId" class="label-text">
+      <slot name="label">{{ label }}</slot>
+      <span v-if="required" class="required-icon" aria-hidden="true">*</span>
+    </label>
+
+    <div class="ui-input-wrap">
+      <div :class="['ui-input', { invalid }, { disabled }, { readonly }, attrs.class]">
         <input
           v-bind="inputAttrs"
           v-model="model"
-          :type="type"
           ref="inputRef"
+          :type="type"
           :id="inputId"
           :disabled="disabled"
           :readonly="readonly"
@@ -96,13 +101,14 @@
           <span class="icon"></span>
         </button>
       </div>
+
+      <slot name="helperSlot">
+        <div v-if="showHelper || showInvalid" class="helper-text">
+          <p v-if="showHelper" class="helper-message" :id="helperId">{{ helperMessage }}</p>
+          <p v-if="showInvalid" class="invalid-message" :id="invalidId">{{ invalidMessage }}</p>
+        </div>
+      </slot>
     </div>
-    <slot name="helperSlot">
-      <div v-if="showHelper || showInvalid" class="helper-text">
-        <p v-if="showHelper" class="helper-message" :id="helperId">{{ helperMessage }}</p>
-        <p v-if="showInvalid" class="invalid-message" :id="invalidId">{{ invalidMessage }}</p>
-      </div>
-    </slot>
   </div>
 </template>
 
