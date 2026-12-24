@@ -6,7 +6,7 @@ input[type='search']::-webkit-search-decoration,
 input[type='search']::-webkit-search-results-button,
 input[type='search']::-webkit-search-results-decoration {
   display: none;
-  -webkit-appearance: none;
+  appearance: none;
 }
 
 /* 구형 IE/Edge 계열 */

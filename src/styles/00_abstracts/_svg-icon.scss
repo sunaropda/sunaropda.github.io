@@ -13,8 +13,10 @@
   $index: string.index($string, $search);
 
   @if $index {
-    @return string.slice($string, 1, $index - 1) + $replace +
-      str-replace(string.slice($string, $index + string.length($search)), $search, $replace);
+    $before: string.slice($string, 1, $index - 1);
+    $after: string.slice($string, $index + string.length($search));
+
+    @return $before + $replace + str-replace($after, $search, $replace);
   }
 
   @return $string;
