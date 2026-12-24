@@ -70,19 +70,19 @@ const inputValidation = computed(() => isTouched.value && modelInputValidation.v
       <UiButton size="xs">size: xs</UiButton>
     </div>
     <div class="textfield-box" style="margin-top:10px">
-      <UiTextfield size="sm" placeholder="height: sm" label="높이 xs" horizontal-label />
+      <UiTextfield size="sm" placeholder="height: sm" label="높이 sm" horizontal-label />
       <UiButton size="sm">size: sm</UiButton>
     </div>
     <div class="textfield-box" style="margin-top:10px">
-      <UiTextfield size="md" placeholder="height: md" label="높이 xs" horizontal-label />
+      <UiTextfield size="md" placeholder="height: md" label="높이 md" horizontal-label />
       <UiButton size="md">size: md</UiButton>
     </div>
     <div class="textfield-box" style="margin-top:10px">
-      <UiTextfield size="lg" placeholder="height: lg" label="높이 xs" horizontal-label />
+      <UiTextfield size="lg" placeholder="height: lg" label="높이 lg" horizontal-label />
       <UiButton size="lg">size: lg</UiButton>
     </div>
     <div class="textfield-box" style="margin-top:10px">
-      <UiTextfield size="xl" placeholder="height: xl" label="높이 xs" horizontal-label />
+      <UiTextfield size="xl" placeholder="height: xl" label="높이 xl" horizontal-label />
       <UiButton size="xl">size: xl</UiButton>
     </div>
   </div>

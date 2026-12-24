@@ -51,7 +51,7 @@
     :disabled="isLink ? undefined : disabled"
     :aria-disabled="disabled || undefined"
     :aria-label="ariaLabel">
-    <span v-if="$slots"><slot /></span>
+    <span v-if="$slots.default"><slot /></span>
   </component>
 </template>
 
