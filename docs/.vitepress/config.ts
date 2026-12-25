@@ -40,10 +40,16 @@ export default defineConfig({
       {
         text: 'Components',
         items: [
+          { text: 'UiAccordion', link: '/components/accordion' },
           { text: 'UiButton', link: '/components/button' },
           { text: 'UiCheckbox', link: '/components/checkbox' },
+          { text: 'UiModal', link: '/components/modal' },
           { text: 'UiRadio', link: '/components/radio' },
+          { text: 'UiSelect', link: '/components/select' },
+          { text: 'UiTable', link: '/components/table' },
+          { text: 'UiTabs', link: '/components/tabs' },
           { text: 'UiTextfield', link: '/components/textfield' },
+          { text: 'UiToast', link: '/components/toast' },
         ],
       },
     ],
