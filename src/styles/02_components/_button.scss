@@ -32,6 +32,10 @@
   cursor: pointer;
   text-decoration: none;
 
+  > span {
+    @include ellipsis;
+  }
+
   &.xs {
     --btn-font-size: #{$font-size-xs};
     --btn-height: #{$button-height-xs};

@@ -1,5 +1,5 @@
 import { fileURLToPath, URL } from 'node:url'
-import { defineConfig } from 'vitepress'
+import { defineConfig, postcssIsolateStyles } from 'vitepress'
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
@@ -11,11 +11,17 @@ export default defineConfig({
   // 주의: Vite 빌드가 dist를 비우므로 반드시 pnpm build 다음에 실행 (pnpm build:site)
   outDir: '../dist/docs',
   vite: {
+    css: {
+      postcss: {
+        // .vp-raw 안쪽에는 VitePress 본문 스타일을 적용하지 않음
+        plugins: [postcssIsolateStyles({ includeFiles: [/vp-doc\.css/] })],
+      },
+    },
     server: {
       host: '127.0.0.1', // IP 고정 (Vite 데모 서버의 프록시 대상과 맞춤)
-      // 문서 서버는 5174에서 실행되지만 브라우저는 5173(Vite 프록시)으로 접속
-      // → 자동 새로고침(HMR) 연결도 5173을 거치도록 지정
-      hmr: { clientPort: 5173 },
+      // 문서 서버는 8101에서 실행되지만 브라우저는 8100(Vite 프록시)으로 접속
+      // → 자동 새로고침(HMR) 연결도 8100을 거치도록 지정
+      hmr: { clientPort: 8100 },
     },
     resolve: {
       alias: {
@@ -33,7 +39,18 @@ export default defineConfig({
     sidebar: [
       {
         text: 'Components',
-        items: [{ text: 'UIButton', link: '/components/button' }],
+        items: [
+          { text: 'UiAccordion', link: '/components/accordion' },
+          { text: 'UiButton', link: '/components/button' },
+          { text: 'UiCheckbox', link: '/components/checkbox' },
+          { text: 'UiModal', link: '/components/modal' },
+          { text: 'UiRadio', link: '/components/radio' },
+          { text: 'UiSelect', link: '/components/select' },
+          { text: 'UiTable', link: '/components/table' },
+          { text: 'UiTabs', link: '/components/tabs' },
+          { text: 'UiTextfield', link: '/components/textfield' },
+          { text: 'UiToast', link: '/components/toast' },
+        ],
       },
     ],
 

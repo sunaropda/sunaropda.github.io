@@ -1,1 +1,72 @@
 @use '../00_abstracts/' as *;
+
+.ui-checkbox {
+  --form-check-color: #{$white};
+  --form-check-size: calc(var(--form-font-size) - 4px);
+  --form-font-size: #{$font-size-md};
+  --form-height: calc(4px + var(--form-font-size));
+
+  position: relative;
+  display: inline-flex;
+  column-gap: 6px;
+  vertical-align: middle;
+  font-size: var(--form-font-size);
+
+  & + & {
+    margin-left: 16px;
+  }
+
+  &.xs {
+    --form-font-size: #{$font-size-xs};
+  }
+
+  &.sm {
+    --form-font-size: #{$font-size-sm};
+  }
+
+  &.md {
+    --form-font-size: #{$font-size-md};
+  }
+
+  &.lg {
+    --form-font-size: #{$font-size-lg};
+  }
+
+  &.xl {
+    --form-font-size: #{$font-size-xl};
+  }
+
+  input {
+    appearance: none;
+    margin: 0;
+    @include input-checkbox-size(var(--form-height));
+    border: 1px solid $color-border;
+
+    &:focus-visible {
+      outline: 1px dashed $blue-400;
+      outline-offset: 2px;
+    }
+
+    &:checked {
+      background-color: $blue-400;
+      border-color: $blue-400;
+      @include svg-bg($check-icon, #fff, var(--form-check-size));
+
+      &:disabled {
+        border-color: $gray-500;
+        background-color: $gray-500;
+      }
+    }
+
+    &:disabled {
+      background-color: $gray-100;
+      & + label {
+        color: $color-text-disabled;
+      }
+    }
+  }
+
+  label {
+    line-height: var(--form-height);
+  }
+}

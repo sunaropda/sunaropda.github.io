@@ -28,9 +28,7 @@
     size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'
   }
 
-  type ButtonProps = ButtonCommonProps &
-    (AnchorTagProps | ButtonTagProps) &
-    (IconButtonProps | TextButtonProps)
+  type ButtonProps = ButtonCommonProps & (AnchorTagProps | ButtonTagProps) & (IconButtonProps | TextButtonProps)
 
   const props = withDefaults(defineProps<ButtonProps>(), {
     appearance: 'outlined',
@@ -53,7 +51,7 @@
     :disabled="isLink ? undefined : disabled"
     :aria-disabled="disabled || undefined"
     :aria-label="ariaLabel">
-    <slot />
+    <span v-if="$slots.default"><slot /></span>
   </component>
 </template>
 

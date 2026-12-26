@@ -104,10 +104,17 @@ $shadow-2: 0 4px 12px rgb(5 15 26 / 8%); // 드롭다운, 팝오버
 $shadow-3: 0 12px 24px rgb(5 15 26 / 12%); // 모달
 
 /* 공통 크기 */
-$control-height: 44px; // 버튼, 입력창, 검색창
 
-$button-height-xs: 28px;
-$button-height-sm: 36px;
-$button-height-md: 44px;
-$button-height-lg: 50px;
-$button-height-xl: 56px;
+// 폼 높이 (border 때문에 버튼보다 2px 적게 적용)
+$form-height-xs: 28px;
+$form-height-sm: 36px;
+$form-height-md: 44px;
+$form-height-lg: 50px;
+$form-height-xl: 56px;
+
+// 버튼 높이
+$button-height-xs: 30px;
+$button-height-sm: 38px;
+$button-height-md: 46px;
+$button-height-lg: 52px;
+$button-height-xl: 58px;
