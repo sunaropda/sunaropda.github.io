@@ -1,15 +1,19 @@
 <script lang="ts" setup>
   import { useId } from 'vue'
-  import UiTablist from './UiTablist.vue'
+
+  import UiTab from './UiTab.vue'
+  import UiTabList from './UiTabList.vue'
   import UiTabPanel from './UiTabPanel.vue'
 
   type TabItem = {
     id: string
     tabLabel: string
+    disabled?: boolean
   }
 
   defineProps<{
     tabs: TabItem[]
+    tabListLabel: string
   }>()
 
   const selectedId = defineModel<string>({ required: true })
@@ -20,36 +24,30 @@
 
 <template>
   <div class="ui-tabs-wrap">
-    <div class="ui-tabs">
-      <ul class="tab-list" role="tablist" aria-label="tabs">
-        <li v-for="tab in tabs" :key="tab.id" role="presentation">
-          <button
-            type="button"
-            role="tab"
-            class="tab-button"
-            :id="getTabId(tab.id)"
-            :aria-controls="getPanelId(tab.id)"
-            :aria-selected="selectedId === tab.id"
-            @click="selectedId = tab.id">
-            <slot :name="`tab-${tab.id}`">{{ tab.tabLabel }}</slot>
-          </button>
-        </li>
-      </ul>
-    </div>
+    <UiTabList :tab-list-label="tabListLabel">
+      <UiTab
+        v-for="tab in tabs"
+        :key="tab.id"
+        :id="getTabId(tab.id)"
+        :selected="selectedId === tab.id"
+        :panel-id="getPanelId(tab.id)"
+        :disabled="tab.disabled"
+        @select="selectedId = tab.id">
+        <slot :name="`tab-${tab.id}`">{{ tab.tabLabel }}</slot>
+      </UiTab>
+    </UiTabList>
 
-    <div
-      class="ui-tabpanel"
-      role="tabpanel"
+    <UiTabPanel
       v-for="tab in tabs"
       :key="tab.id"
       :id="getPanelId(tab.id)"
-      :aria-labelledby="getTabId(tab.id)"
-      :hidden="selectedId !== tab.id">
+      :tab-id="getTabId(tab.id)"
+      :selected="selectedId === tab.id">
       <slot :name="`panel-${tab.id}`" />
-    </div>
+    </UiTabPanel>
   </div>
 </template>
 
-<style lang="scss" scoped>
+<style lang="scss">
   @use '@/styles/02_components/tabs';
 </style>
