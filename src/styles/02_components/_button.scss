@@ -134,5 +134,8 @@
   &.ghost {
     background-color: transparent;
     border: 0;
+    &[aria-disabled='true'] {
+      @include btn-disabled;
+    }
   }
 }

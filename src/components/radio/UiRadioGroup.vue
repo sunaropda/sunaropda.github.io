@@ -19,7 +19,7 @@
 </script>
 
 <template>
-  <div class="ui-radio-group">
+  <div class="ui-radio-group" role="radiogroup">
     <UiRadio
       v-for="item in items"
       v-model="model"

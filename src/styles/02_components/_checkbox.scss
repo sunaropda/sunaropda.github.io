@@ -47,6 +47,17 @@
       outline-offset: 2px;
     }
 
+    &:indeterminate {
+      background-color: $blue-400;
+      border-color: $blue-400;
+      @include svg-bg($check-indeterminate, #fff, var(--form-check-size));
+
+      &:disabled {
+        border-color: $gray-500;
+        background-color: $gray-500;
+      }
+    }
+
     &:checked {
       background-color: $blue-400;
       border-color: $blue-400;

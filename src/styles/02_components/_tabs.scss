@@ -1,0 +1,38 @@
+@use '../00_abstracts/' as *;
+
+.ui-tabs {
+  .tab-list {
+    display: flex;
+    > li {
+      border: 1px solid #ddd;
+
+      &:has([aria-selected='true']) {
+        border-color: var(--ui-color-blue);
+      }
+    }
+  }
+
+  .tab-button {
+    padding: 8px 14px;
+    font-size: 15px;
+    min-height: 39px;
+
+    &[aria-selected='true'] {
+      color: var(--ui-color-blue);
+    }
+
+    &:disabled {
+      color: var(--ui-color-text-disabled);
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ui-color-blue);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.ui-tabpanel {
+  padding-top: 10px;
+}

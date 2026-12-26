@@ -23,7 +23,7 @@
 </script>
 
 <template>
-  <div class="ui-checkbox-group">
+  <div class="ui-checkbox-group" role="group">
     <UiCheckbox
       v-for="item in items"
       :key="item.value"
