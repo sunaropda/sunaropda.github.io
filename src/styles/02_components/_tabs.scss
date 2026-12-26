@@ -1,7 +1,7 @@
 @use '../00_abstracts/' as *;
 
-.ui-tabs {
-  .tab-list {
+.ui-tab-list {
+  .tabs {
     display: flex;
     > li {
       border: 1px solid #ddd;
@@ -29,6 +29,33 @@
     &:focus-visible {
       outline: 2px solid var(--ui-color-blue);
       outline-offset: 2px;
+    }
+  }
+
+  &.vertical {
+    .tabs {
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 100px;
+      > li {
+        width: 100%;
+      }
+    }
+
+    .tab-button {
+      width: 100%;
+    }
+  }
+}
+
+.ui-tabs {
+  &:has(.ui-tab-list.vertical) {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+
+    .panel-wrap {
+      flex: 1;
     }
   }
 }
