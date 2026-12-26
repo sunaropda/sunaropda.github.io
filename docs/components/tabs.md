@@ -21,6 +21,12 @@
     {id: 'notice', tabLabel: '공지사항'},
     {id: 'faq', tabLabel: '자주 묻는 질문'},
   ]
+
+  const verticalCurrent = ref<string>('v1')
+  const verticalTabs = [
+    {id: 'v1', tabLabel: '세로 탭1'},
+    {id: 'v2', tabLabel: '세로 탭2'},
+  ]
 </script>
 
 # UiTabs
@@ -115,6 +121,34 @@ const tabs = [
 </template>
 ```
 
+### 세로 방향
+<div class="vp-raw">
+  <UiTabs v-model="verticalCurrent" :tabs="verticalTabs" orientation="vertical" tab-list-label="세로 탭 예시">
+    <template #panel-v1>세로 탭 1 내용</template>
+    <template #panel-v2>세로 탭 2 내용</template>
+  </UiTabs>
+</div>
+
+```vue
+<script setup lang="ts">
+  import { ref } from 'vue'
+  import UiTabs from '@/components/tabs/UiTabs.vue'
+
+  const verticalCurrent = ref<string>('v1')
+  const verticalTabs = [
+    {id: 'v1', tabLabel: '세로 탭1'},
+    {id: 'v2', tabLabel: '세로 탭2'},
+  ]
+</script>
+
+<template>
+  <UiTabs v-model="verticalCurrent" :tabs="verticalTabs" orientation="vertical" tab-list-label="세로 탭 예시">
+    <template #panel-v1>세로 탭 1 내용</template>
+    <template #panel-v2>세로 탭 2 내용</template>
+  </UiTabs>
+</template>
+```
+
 ## Props
 
 | Prop | Type | Default | 설명 |
@@ -122,6 +156,7 @@ const tabs = [
 | `v-model` (필수) | `string` | - | 선택된 탭의 `id` |
 | `tabs` (필수) | `TabItem[]` | - | 탭 목록. 아래 `TabItem` 참고 |
 | `tabListLabel` (필수) | `string` | - | 탭 목록의 이름. 화면에는 보이지 않고 스크린 리더가 읽음 (`aria-label`) |
+| `orientation` | `horizontal`\| `vertical` | `horizontal` | 가로/세로 방향 탭 선택 |
 
 ### TabItem
 
@@ -155,7 +190,8 @@ const tabs = [
 | 키 | 동작 |
 |---|---|
 | `Tab` | 선택된 탭으로 포커스 이동. 한 번 더 누르면 탭 목록을 벗어남 |
-| `→` / `←` | 다음 / 이전 탭 선택. 양 끝에서는 반대쪽 끝으로 이동 |
+| `→` / `←` | 가로 탭: 다음 / 이전 탭 선택. 양 끝에서는 반대쪽 끝으로 이동 |
+| `↓` / `↑` | 세로 탭: 다음 / 이전 탭 선택. 양 끝에서는 반대쪽 끝으로 이동 |
 | `Home` / `End` | 첫 번째 / 마지막 탭 선택 |
 
 - 방향키와 `Home`, `End`는 포커스를 옮기면서 탭을 바로 선택하며, 비활성 탭은 건너뜁니다.
@@ -165,7 +201,7 @@ const tabs = [
 
 | 요소 | 속성 | 설명 |
 |---|---|---|
-| 탭 목록 | `role="tablist"`, `aria-label` | `tabListLabel` 값을 이름으로 사용 |
+| 탭 목록 | `role="tablist"`, `aria-label`, `aria-orientation` | `tabListLabel` 값을 이름으로 사용하고, 탭의 방향을 알림 |
 | 탭 버튼 | `role="tab"`, `aria-selected`, `aria-controls` | 선택 여부와 연결된 패널을 알림 |
 | 탭 패널 | `role="tabpanel"`, `aria-labelledby` | 연결된 탭 버튼을 패널의 이름으로 사용 |
 
