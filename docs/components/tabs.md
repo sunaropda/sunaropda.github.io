@@ -1,4 +1,13 @@
 <script setup lang="ts">
+  import {ref} from 'vue'
+  import UiTabs from '@/components/tabs/UiTabs.vue'
+
+  const tab01Current = ref<string>('t1')
+  const tabs01 = ref([
+    {id: 't1', tabLabel: '탭 버튼1'},
+    {id: 't2', tabLabel: '탭 버튼2'},
+    {id: 't3', tabLabel: '탭 버튼3'},
+  ])
 </script>
 
 # UiTabs
@@ -8,7 +17,16 @@ tabs
 가장 단순한 예제 1개 + 코드
 
 ## Examples
-
+<div class="vp-raw">
+  <UiTabs :tabs="tabs01" v-model="tab01Current" tab-list-label="탭 메뉴 예시1">
+    <template #tab-t1>
+      {{tabs01[0].tabLabel}} <span style="color:red">[슬롯사용 예시]</span>
+    </template>
+    <template #panel-t1>탭 패널 내용1</template>
+    <template #panel-t2>탭 패널 내용2</template>
+    <template #panel-t3>탭 패널 내용3</template>
+  </UiTabs>
+</div>
 
 ## Props
 | Prop | Type | Default | 설명 |
