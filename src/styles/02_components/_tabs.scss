@@ -25,6 +25,11 @@
       color: var(--ui-color-text-disabled);
       cursor: not-allowed;
     }
+
+    &:focus-visible {
+      outline: 2px solid var(--ui-color-blue);
+      outline-offset: 2px;
+    }
   }
 }
 

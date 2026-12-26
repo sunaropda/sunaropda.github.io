@@ -3,6 +3,7 @@
     id: string
     panelId: string
     selected: boolean
+    focusable: boolean
     disabled?: boolean
   }>()
 
@@ -21,6 +22,7 @@
       :aria-controls="panelId"
       :aria-selected="selected"
       :disabled="disabled"
+      :tabindex="focusable ? 0 : -1"
       @click="emit('select')">
       <slot />
     </button>
