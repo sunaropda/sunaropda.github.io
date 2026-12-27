@@ -41,7 +41,7 @@
     <template #panel-1>아코디언 2의 패널 내용</template>
     <template #panel-2>아코디언 3의 패널 내용</template>
   </UiAccordion>
-  <p style="margin-top:10px; font-size:0.9em; collor: var(--ui-color-text-secondary:)">열린 항목: {{ modelAccordion01 }}</p>
+  <p style="margin-top:10px; font-size:0.9em; color: var(--ui-color-text-tertiary)">열린 항목: {{ modelAccordion01 }}</p>
 </div>
 
 ### 여러개 열림 (allowMultiple)
@@ -51,7 +51,7 @@
     <template #panel-1>아코디언 2의 패널 내용</template>
     <template #panel-2>아코디언 3의 패널 내용</template>
   </UiAccordion>
-  <p style="margin-top:10px; font-size:0.9em; collor: var(--ui-color-text-secondary:)">열린 항목: {{ modelAccordion02 }}</p>
+  <p style="margin-top:10px; font-size:0.9em; color: var(--ui-color-text-tertiary)">열린 항목: {{ modelAccordion02 }}</p>
 </div>
 
 
@@ -62,7 +62,7 @@
     <template #panel-1>아코디언3 2의 패널 내용</template>
     <template #panel-2>아코디언3 3의 패널 내용</template>
   </UiAccordion>
-  <p style="margin-top:10px; font-size:0.9em; collor: var(--ui-color-text-secondary:)">열린 항목: {{ modelAccordion03 }}</p>
+  <p style="margin-top:10px; font-size:0.9em; color: var(--ui-color-text-tertiary)">열린 항목: {{ modelAccordion03 }}</p>
 </div>
 
 ## Props

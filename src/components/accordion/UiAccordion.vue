@@ -19,6 +19,7 @@
   const autoId = useId()
   const accordionId = (id: string) => `accordion-${autoId}-${id}`
   const titleId = (id: string) => `${accordionId(id)}-title`
+  const panelId = (id: string) => `${accordionId(id)}-panel`
 
   const expandedIds = defineModel<string[]>({ default: () => [] })
   const isExpanded = (id: string) => expandedIds.value.includes(id)
@@ -37,30 +38,36 @@
 </script>
 
 <template>
-  <div :class="['ui-accordions', { 'header-clickable': headerClickable }]">
+  <div :class="['ui-accordion', { 'header-clickable': headerClickable }]">
     <div v-for="item in items" :key="item.id" :id="accordionId(item.id)" class="accordion-item">
       <div class="accordion-header">
-        <div class="title" :id="titleId(item.id)">
-          <button v-if="headerClickable" type="button" :aria-expanded="isExpanded(item.id)" @click="toggle(item.id)">
+        <h3 class="title" :id="titleId(item.id)">
+          <button
+            v-if="headerClickable"
+            type="button"
+            :aria-expanded="isExpanded(item.id)"
+            :aria-controls="panelId(item.id)"
+            @click="toggle(item.id)">
             <slot :name="`title-${item.id}`">
-              <p class="text">{{ item.title }}</p>
+              <span class="text">{{ item.title }}</span>
             </slot>
           </button>
           <template v-else>
             <slot :name="`title-${item.id}`">
-              <p class="text">{{ item.title }}</p>
+              <span class="text">{{ item.title }}</span>
             </slot>
           </template>
-        </div>
+        </h3>
         <button
           v-if="!headerClickable"
           type="button"
           class="toggle-button"
           :aria-labelledby="titleId(item.id)"
           :aria-expanded="isExpanded(item.id)"
+          :aria-controls="panelId(item.id)"
           @click="toggle(item.id)"></button>
       </div>
-      <div class="accordion-panel" :hidden="!isExpanded(item.id)">
+      <div :id="panelId(item.id)" class="accordion-panel" :hidden="!isExpanded(item.id)">
         <slot :name="`panel-${item.id}`" />
       </div>
     </div>

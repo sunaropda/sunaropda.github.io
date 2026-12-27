@@ -1,6 +1,15 @@
 @use '../00_abstracts/' as *;
 
-.ui-accordions {
+@mixin toggle-arrow {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  @include svg-bg($arrow-down, $gray-400);
+  transform: rotate(0);
+  transition: transform 0.25s;
+}
+
+.ui-accordion {
   .accordion-header {
     display: flex;
     gap: 18px;
@@ -24,12 +33,7 @@
     }
 
     .toggle-button {
-      flex: none;
-      width: 30px;
-      height: 30px;
-      @include svg-bg($arrow-down, $gray-400);
-      transform: rotate(0);
-      transition: transform 0.25s;
+      @include toggle-arrow;
 
       &[aria-expanded='true'] {
         transform: rotate(180deg);
@@ -54,13 +58,8 @@
           &::after {
             content: '';
             display: inline-flex;
-            flex: none;
+            @include toggle-arrow;
             margin-left: auto;
-            width: 30px;
-            height: 30px;
-            @include svg-bg($arrow-down, $gray-400);
-            transform: rotate(0);
-            transition: transform 0.25s;
           }
 
           &[aria-expanded='true'] {
