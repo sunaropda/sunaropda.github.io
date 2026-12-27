@@ -1,0 +1,78 @@
+@use '../00_abstracts/' as *;
+
+@mixin toggle-arrow {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  @include svg-bg($arrow-down, $gray-400);
+  transform: rotate(0);
+  transition: transform 0.25s;
+}
+
+.ui-accordion {
+  .accordion-header {
+    display: flex;
+    gap: 18px;
+    border-bottom: 1px solid #e9e9e9;
+    padding: 14px 16px;
+
+    .title {
+      display: flex;
+      flex: 1;
+
+      .text {
+        width: 100%;
+      }
+
+      > button {
+        display: flex;
+        justify-content: flex-start;
+        font-size: inherit;
+        flex: 1;
+      }
+    }
+
+    .toggle-button {
+      @include toggle-arrow;
+
+      &[aria-expanded='true'] {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  .accordion-panel {
+    padding: 14px 16px;
+    background-color: #f2f2f2;
+  }
+
+  &.header-clickable {
+    .accordion-header {
+      padding: 0;
+
+      .title {
+        > button {
+          padding: 14px 16px;
+          gap: 18px;
+
+          &::after {
+            content: '';
+            display: inline-flex;
+            @include toggle-arrow;
+            margin-left: auto;
+          }
+
+          &[aria-expanded='true'] {
+            &::after {
+              transform: rotate(180deg);
+            }
+          }
+        }
+
+        .text {
+          text-align: left;
+        }
+      }
+    }
+  }
+}
