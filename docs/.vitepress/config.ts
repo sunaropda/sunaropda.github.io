@@ -12,6 +12,10 @@ export default defineConfig({
   outDir: '../dist/docs',
   vite: {
     css: {
+      preprocessorOptions: {
+        // VitePress 내부의 Vite 5는 Sass 레거시 API가 기본값이라 최신 API로 지정
+        scss: { api: 'modern-compiler' },
+      },
       postcss: {
         // .vp-raw 안쪽에는 VitePress 본문 스타일을 적용하지 않음
         plugins: [postcssIsolateStyles({ includeFiles: [/vp-doc\.css/] })],
