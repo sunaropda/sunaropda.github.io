@@ -53,7 +53,7 @@
 | 구분 | 규칙 | 예시 |
 |---|---|---|
 | 블록 | `ui-컴포넌트명` | `.ui-button` |
-| 하위 요소 | `블록-요소명` | `.ui-modal-header` |
+| 하위 요소 | `ui-` 없이 작성하고 블록 안에 중첩 | `.ui-accordion .accordion-header` |
 | 변형 | 블록에 붙여서 작성 | `&.filled`, `&.primary`, `&.md` |
 | 상태 | HTML/ARIA 속성 우선, 불가능할 때만 `is-` | `:disabled`, `[aria-selected='true']`, `&.is-loading` |
 
