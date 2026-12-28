@@ -1,1 +1,46 @@
 @use '../00_abstracts/' as *;
+
+.ui-select {
+  position: relative;
+
+  .select-trigger {
+    border: 1px solid $color-border;
+  }
+
+  .trigger-button {
+    padding: 8px 12px;
+    width: 100%;
+    text-align: left;
+    font-size: inherit;
+  }
+
+  .select-options {
+    position: absolute;
+    @include zidx(dropdown);
+    top: 100%;
+    left: 0;
+    width: 100%;
+    border: 1px solid $color-border;
+    border-top: 0;
+    background-color: #fff;
+
+    .option {
+      padding: 8px 12px;
+
+      &[aria-selected='true'] {
+        color: var(--ui-color-primary);
+      }
+
+      &[aria-disabled='true'] {
+        color: var(--ui-color-text-tertiary);
+        background-color: var(--ui-color-bg);
+      }
+    }
+  }
+
+  &.is-placeholder {
+    .trigger-button {
+      color: var(--ui-color-text-tertiary);
+    }
+  }
+}
