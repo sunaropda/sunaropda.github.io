@@ -7,7 +7,7 @@
 </script>
 
 <template>
-  <div class="ui-tabpanel" role="tabpanel" :id="id" :aria-labelledby="tabId" :hidden="!selected">
+  <div class="tab-content" role="tabpanel" :id="id" :aria-labelledby="tabId" :hidden="!selected">
     <slot />
   </div>
 </template>

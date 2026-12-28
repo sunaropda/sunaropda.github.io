@@ -90,17 +90,17 @@
       <UiTab
         v-for="tab in tabs"
         :key="tab.id"
-        :id="getTabId(tab.id)"
-        :selected="selectedId === tab.id"
-        :panel-id="getPanelId(tab.id)"
-        :focusable="focusableId === tab.id"
         :disabled="tab.disabled"
+        :focusable="focusableId === tab.id"
+        :id="getTabId(tab.id)"
+        :panel-id="getPanelId(tab.id)"
+        :selected="selectedId === tab.id"
         @select="selectedId = tab.id">
         <slot :name="`tab-${tab.id}`">{{ tab.tabLabel }}</slot>
       </UiTab>
     </UiTabList>
 
-    <div class="panel-wrap">
+    <div class="tab-panel">
       <UiTabPanel
         v-for="tab in tabs"
         :key="tab.id"
