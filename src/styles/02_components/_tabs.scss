@@ -1,6 +1,6 @@
 @use '../00_abstracts/' as *;
 
-.ui-tab-list {
+.ui-tabs {
   .tabs {
     display: flex;
     > li {
@@ -32,34 +32,40 @@
     }
   }
 
-  &.vertical {
-    .tabs {
-      flex-direction: column;
-      align-items: flex-start;
-      min-width: 100px;
-      > li {
+  .tab-list {
+    &.vertical {
+      flex: none;
+
+      .tabs {
+        flex-direction: column;
+        align-items: flex-start;
+        min-width: 100px;
+        > li {
+          width: 100%;
+        }
+      }
+
+      .tab-button {
         width: 100%;
       }
     }
-
-    .tab-button {
-      width: 100%;
-    }
   }
-}
 
-.ui-tabs {
-  &:has(.ui-tab-list.vertical) {
+  .tab-content {
+    padding-top: 10px;
+  }
+
+  &:has(.tab-list.vertical) {
     display: flex;
     flex-direction: row;
     gap: 20px;
 
-    .panel-wrap {
+    .tab-panel {
       flex: 1;
     }
-  }
-}
 
-.ui-tabpanel {
-  padding-top: 10px;
+    .tab-content {
+      padding-top: 0;
+    }
+  }
 }

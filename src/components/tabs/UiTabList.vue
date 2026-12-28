@@ -8,7 +8,7 @@
 </script>
 
 <template>
-  <div class="ui-tab-list" :class="{ vertical: orientation === 'vertical' }">
+  <div class="tab-list" :class="{ vertical: orientation === 'vertical' }">
     <ul class="tabs" role="tablist" :aria-label="tabListLabel" :aria-orientation="orientation">
       <slot />
     </ul>
