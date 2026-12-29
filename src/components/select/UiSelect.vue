@@ -1,6 +1,9 @@
 <script lang="ts" setup>
   import { computed, onMounted, onUnmounted, ref, useId, useTemplateRef } from 'vue'
 
+  type Orientation = 'horizontal' | 'vertical'
+  type FormHeight = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
+
   type OptionItem = {
     id: string
     label: string
@@ -9,13 +12,21 @@
 
   const props = withDefaults(
     defineProps<{
+      id?: string
+      disabled?: boolean
+      horizontalLabelWidth?: number
+      label?: string
       options: OptionItem[]
+      orientation?: Orientation
       placeholder?: string
       selectLabel?: string
-      disabled?: boolean
+      size?: FormHeight
     }>(),
     {
+      horizontalLabelWidth: 80,
+      orientation: 'vertical',
       placeholder: '선택하세요',
+      size: 'md',
     }
   )
 
@@ -55,6 +66,7 @@
   const autoId = useId()
   const optionId = (id: string) => `option-${autoId}-${id}`
   const listboxId = `listbox-${autoId}`
+  const selectfieldId = computed(() => props.id || `selectfield-${autoId}`)
 
   /* --- 외부영역 클릭 시 닫힘 --- */
   const selectRef = useTemplateRef('selectRef')
@@ -139,42 +151,53 @@
 </script>
 
 <template>
-  <div
-    ref="selectRef"
-    :class="['ui-select', { 'is-expanded': isExpanded }, { 'is-placeholder': !selectedOption }]"
-    @keydown="handleKeydown">
-    <div class="select-trigger">
-      <button
-        type="button"
-        role="combobox"
-        class="trigger-button"
-        @click="toggle"
-        :aria-activedescendant="isExpanded && activeId ? optionId(activeId) : undefined"
-        :aria-controls="listboxId"
-        :aria-expanded="isExpanded"
-        :aria-label="selectLabel"
-        aria-haspopup="listbox"
-        :disabled="disabled"
-        @keyup.space.prevent
-        @blur="isExpanded = false">
-        {{ displayText }}
-      </button>
-    </div>
+  <div class="ui-selectfield" :class="[`height-${size}`, { 'is-horizontal': orientation === 'horizontal' }]">
+    <label
+      v-if="label || $slots.label"
+      :for="selectfieldId"
+      class="label-text"
+      :style="{ '--label-width': `${horizontalLabelWidth}px` }">
+      <slot name="label">{{ label }}</slot>
+    </label>
 
-    <div class="select-options" :hidden="!isExpanded">
-      <ul role="listbox" :id="listboxId" :aria-label="selectLabel" @mousedown.prevent>
-        <li
-          role="option"
-          v-for="option in options"
-          :key="option.id"
-          :id="optionId(option.id)"
-          :class="['option', { 'is-active': option.id === activeId }]"
-          :aria-selected="isSelected(option.id)"
-          :aria-disabled="option.disabled"
-          @click="selectOption(option)">
-          <div class="option-text">{{ option.label }}</div>
-        </li>
-      </ul>
+    <div
+      ref="selectRef"
+      :class="['ui-select', { 'is-expanded': isExpanded }, { 'is-placeholder': !selectedOption }]"
+      @keydown="handleKeydown">
+      <div class="select-trigger">
+        <button
+          type="button"
+          role="combobox"
+          class="trigger-button"
+          :id="selectfieldId"
+          :aria-activedescendant="isExpanded && activeId ? optionId(activeId) : undefined"
+          :aria-controls="listboxId"
+          :aria-expanded="isExpanded"
+          :aria-label="selectLabel ?? label"
+          aria-haspopup="listbox"
+          :disabled="disabled"
+          @blur="isExpanded = false"
+          @click="toggle"
+          @keyup.space.prevent>
+          <span>{{ displayText }}</span>
+        </button>
+      </div>
+
+      <div class="select-options" :hidden="!isExpanded">
+        <ul role="listbox" :id="listboxId" :aria-label="selectLabel ?? label" @mousedown.prevent>
+          <li
+            role="option"
+            v-for="option in options"
+            :key="option.id"
+            :id="optionId(option.id)"
+            :class="['option', { 'is-active': option.id === activeId }]"
+            :aria-selected="isSelected(option.id)"
+            :aria-disabled="option.disabled"
+            @click="selectOption(option)">
+            <div class="option-text">{{ option.label }}</div>
+          </li>
+        </ul>
+      </div>
     </div>
   </div>
 </template>
