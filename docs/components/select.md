@@ -6,9 +6,9 @@
   const select01 = [
     {id: '0', label: '셀렉트박스 1번'},
     {id: '1', label: '셀렉트박스 2번'},
-    {id: '2', label: '셀렉트박스 3번'},
+    {id: '2', label: '셀렉트박스 3번', disabled: true},
     {id: '3', label: '셀렉트박스 4번'},
-    {id: '4', label: '셀렉트박스 5번', disabled: true},
+    {id: '4', label: '셀렉트박스 5번'},
   ]
 </script>
 

@@ -34,6 +34,11 @@
       &[aria-disabled='true'] {
         color: var(--ui-color-text-tertiary);
         background-color: var(--ui-color-bg);
+        cursor: not-allowed;
+      }
+
+      &.is-active {
+        outline: 1px dashed var(--ui-color-primary);
       }
     }
   }
