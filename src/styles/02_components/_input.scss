@@ -21,7 +21,6 @@ input[type='search']::-ms-reveal {
   position: relative;
   display: flex;
   align-items: center;
-  border: 1px solid $gray-200;
   box-sizing: border-box;
 
   input {
@@ -29,6 +28,7 @@ input[type='search']::-ms-reveal {
     padding: 8px (8px * 2 + 22px) 8px 12px;
     height: var(--form-height, #{$form-height-xs});
     box-sizing: border-box;
+    border: 1px solid $gray-200;
   }
 
   .clear-button {
@@ -62,7 +62,9 @@ input[type='search']::-ms-reveal {
   }
 
   &.invalid {
-    border-color: $red-450;
+    input {
+      border-color: $red-450;
+    }
   }
 }
 

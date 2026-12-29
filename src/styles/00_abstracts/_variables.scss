@@ -105,16 +105,9 @@ $shadow-3: 0 12px 24px rgb(5 15 26 / 12%); // 모달
 
 /* 공통 크기 */
 
-// 폼 높이 (border 때문에 버튼보다 2px 적게 적용)
-$form-height-xs: 28px;
-$form-height-sm: 36px;
-$form-height-md: 44px;
-$form-height-lg: 50px;
-$form-height-xl: 56px;
-
-// 버튼 높이
-$button-height-xs: 30px;
-$button-height-sm: 38px;
-$button-height-md: 46px;
-$button-height-lg: 52px;
-$button-height-xl: 58px;
+// 폼 높이
+$form-height-xs: 30px;
+$form-height-sm: 38px;
+$form-height-md: 46px;
+$form-height-lg: 52px;
+$form-height-xl: 58px;

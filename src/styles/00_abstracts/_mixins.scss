@@ -4,6 +4,8 @@
 @use 'sass:selector';
 @use './variables' as *;
 @use './rem' as *;
+@use './svg-icon' as *;
+@use './svgs' as *;
 
 // ------------------------------
 // 폰트
@@ -75,6 +77,16 @@
 // ------------------------------
 // 버튼
 // ------------------------------
+
+@mixin toggle-arrow {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  @include svg-bg($arrow-down, $gray-400);
+  transform: rotate(0);
+  transition: transform 0.25s;
+}
+
 @mixin btn-base {
   position: relative;
   display: inline-flex;

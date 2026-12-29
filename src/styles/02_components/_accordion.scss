@@ -1,14 +1,5 @@
 @use '../00_abstracts/' as *;
 
-@mixin toggle-arrow {
-  flex: none;
-  width: 30px;
-  height: 30px;
-  @include svg-bg($arrow-down, $gray-400);
-  transform: rotate(0);
-  transition: transform 0.25s;
-}
-
 .ui-accordion {
   .accordion-header {
     display: flex;
