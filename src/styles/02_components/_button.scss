@@ -13,7 +13,7 @@
   --btn-color-border: #{$color-border};
   --btn-color-text: #{$color-text};
   --btn-font-size: #{$font-size-sm};
-  --btn-height: #{$button-height-sm};
+  --btn-height: #{$form-height-sm};
   --btn-radius: #{$radius-sm};
 
   position: relative;
@@ -38,27 +38,27 @@
 
   &.xs {
     --btn-font-size: #{$font-size-xs};
-    --btn-height: #{$button-height-xs};
+    --btn-height: #{$form-height-xs};
   }
 
   &.sm {
     --btn-font-size: #{$font-size-sm};
-    --btn-height: #{$button-height-sm};
+    --btn-height: #{$form-height-sm};
   }
 
   &.md {
     --btn-font-size: #{$font-size-md};
-    --btn-height: #{$button-height-md};
+    --btn-height: #{$form-height-md};
   }
 
   &.lg {
     --btn-font-size: #{$font-size-lg};
-    --btn-height: #{$button-height-lg};
+    --btn-height: #{$form-height-lg};
   }
 
   &.xl {
     --btn-font-size: #{$font-size-xl};
-    --btn-height: #{$button-height-xl};
+    --btn-height: #{$form-height-xl};
   }
 
   &.icon-only {
